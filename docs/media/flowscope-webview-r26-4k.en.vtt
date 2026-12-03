@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.400
+At zero seconds, flow reaches the cylinder.
+
+00:00:03.400 --> 00:00:08.000
+Vortices shed from alternating sides as the wake develops over sixty seconds.
+
+00:00:08.000 --> 00:00:12.000
+The encoder combines four flow fields with two geometry channels.
+
+00:00:12.000 --> 00:00:16.000
+One spatial token holds two hundred and fifty-six features.
+
+00:00:16.000 --> 00:00:21.000
+The decoder takes the curl. Six statistics restore velocity and pressure to physical units.
+
+00:00:21.000 --> 00:00:26.000
+Four history frames and known conditions provide the keys and values for each query.
+
+00:00:26.000 --> 00:00:29.000
+At the noisy starting point, compute the query and velocity.
+
+00:00:29.000 --> 00:00:32.000
+Add one quarter of the velocity to the current state.
+
+00:00:32.000 --> 00:00:35.000
+At the new point, update the query and velocity.
+
+00:00:35.000 --> 00:00:38.000
+Pair the final latent state with six statistics.
+
+00:00:38.000 --> 00:00:41.500
+Feed the prediction back into the history window.
+
+00:00:41.500 --> 00:00:45.000
+Compare forecasts with CFD after two and five steps.
+

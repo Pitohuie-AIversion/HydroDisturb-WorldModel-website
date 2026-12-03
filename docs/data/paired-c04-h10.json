@@ -1,0 +1,49 @@
+{
+  "schema": "flowscope.paired-evaluation.v1",
+  "partition": "teaching",
+  "ancestor": "C04",
+  "method": "单帧固定输运",
+  "history_mode": "single_frame",
+  "start_step": 835,
+  "target_step": 845,
+  "horizon": 10,
+  "start_time_s": 50.04,
+  "time_s": 50.64,
+  "truth_source_sha256": "7152c9e19c1a91cf33bfe9d8fad6c1a2ba6ec820ffcdfabc96f09a78c008879c",
+  "input_sha256": "d36d0bb3bb551e07976df77c7cf3aa1a909fa34be802d9f4bcf5598f9b0b5070",
+  "cost": null,
+  "shape_zyx": [
+    64,
+    96,
+    192
+  ],
+  "fluid_cells": 1166336,
+  "wall_cells": 3072,
+  "members": 1,
+  "fluid_mask_sha256": "9e8e9c51c4dc6124b3ae736216ad192b053ed6a21f28958b648af3664bf04ce5",
+  "solid_mask_sha256": "c362cc629862c76efba7824951bd040781dd713991ad999f55759c2f2217ad98",
+  "scores": {
+    "OO": {
+      "velocity_rmse": 3.5996478604016745e-18,
+      "pressure_rmse": 6.034231188406951e-16,
+      "wall_velocity_rmse": 1.4659994474145495e-17
+    },
+    "FO": {
+      "velocity_rmse": 0.024256506164452376,
+      "pressure_rmse": 3.5661055745337347,
+      "wall_velocity_rmse": 0.028565378790745197
+    },
+    "OF": {
+      "velocity_rmse": 0.006592039639087869,
+      "pressure_rmse": 1.5464906691771052,
+      "wall_velocity_rmse": 0.025669241352018136
+    },
+    "FF": {
+      "velocity_rmse": 0.0258993100131792,
+      "pressure_rmse": 3.9724903640909917,
+      "wall_velocity_rmse": 0.015774556159077618,
+      "energy_score": null,
+      "pressure_crps": null
+    }
+  }
+}

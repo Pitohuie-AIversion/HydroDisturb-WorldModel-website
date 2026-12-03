@@ -1,0 +1,1 @@
+{"edition":"flowscope-v2.0-sealien-r27","rendering":"Three.js / WebGL2 + hardware video fallback","architecture":"FlowWorld3D V1.3.2 node-level alignment layer","performance":"wake playback defaults to hardware-decoded MP4; live WebGL available with ?render3d=1","languages":["zh","en"],"film":{"duration_s":45,"width":3840,"height":2960,"page":"film.html"}}

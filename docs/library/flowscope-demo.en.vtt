@@ -1,0 +1,243 @@
+WEBVTT
+
+1
+00:00:00.167 --> 00:00:05.833
+Start at 0 s with the camera and color scale fixed.
+
+2
+00:00:06.300 --> 00:00:11.067
+Vortices shed from alternate sides and travel downstream.
+
+3
+00:00:14.300 --> 00:00:19.400
+At 50.04 s, positive vorticity below the cylinder
+peaks at X = 0.422 m.
+
+4
+00:00:19.567 --> 00:00:23.800
+At 50.76 s, the peak reaches X = 0.572 m,
+a shift of 15 cm downstream.
+
+5
+00:00:24.267 --> 00:00:28.967
+At 51.00 s, negative vorticity above the cylinder
+peaks in magnitude at X = 0.384 m.
+
+6
+00:00:29.133 --> 00:00:33.467
+By 51.96 s, the peak has reached X = 0.609 m.
+
+7
+00:00:33.933 --> 00:00:41.333
+Four physical channels and two geometry channels
+describe the selected downstream region.
+
+8
+00:00:41.800 --> 00:00:48.867
+First fold: rearrange each 2 × 2 × 2 neighborhood
+into channels.
+
+9
+00:00:49.333 --> 00:00:57.167
+Second fold: the coarse grid cell
+still refers to the same fluid region.
+
+10
+00:00:57.633 --> 00:01:04.767
+Third fold: one token covers 8 × 8 × 8 input positions
+and has 256 features.
+
+11
+00:01:05.233 --> 00:01:11.767
+Keep the same region selected.
+The latent grid contains 2,304 spatial positions.
+
+12
+00:01:12.233 --> 00:01:19.800
+The horizontal axis gives the feature index.
+The curve shows 256 example activations for this token.
+
+13
+00:01:20.267 --> 00:01:27.733
+RMSNorm rescales this token's features
+by their root mean square.
+
+14
+00:01:28.200 --> 00:01:36.667
+Two probes estimate enstrophy and the energy spectrum.
+Six statistics travel along a separate branch.
+
+15
+00:01:37.133 --> 00:01:44.467
+Three channel-to-space stages restore the grid
+and return the selection to its original location.
+
+16
+00:01:44.933 --> 00:01:52.000
+A discrete curl of the vector potential yields three velocity
+fluctuations. Pressure has its own readout.
+
+17
+00:01:52.467 --> 00:01:58.867
+The statistics branch restores velocity in m/s
+and pressure in Pa.
+
+18
+00:01:59.333 --> 00:02:07.133
+The fluid mask and the difference mask identify valid regions
+for physical fields and their derivatives, respectively.
+
+19
+00:02:07.600 --> 00:02:17.567
+Each frame has five condition slots: text, physical conditions,
+step index, action and flow regime.
+
+20
+00:02:18.033 --> 00:02:23.867
+The Clean stream caches historical keys and values.
+Each Query reads the history available at its time.
+
+21
+00:02:24.333 --> 00:02:27.300
+The first query can read one frame.
+
+22
+00:02:27.767 --> 00:02:30.000
+The second query can read two frames.
+
+23
+00:02:30.467 --> 00:02:32.300
+The third query can read three frames.
+
+24
+00:02:32.767 --> 00:02:37.233
+The final query can read all four frames
+to predict the next step.
+
+25
+00:02:37.700 --> 00:02:44.333
+During training, future ground truth provides supervision.
+The causal mask still limits access to history.
+
+26
+00:02:44.800 --> 00:02:52.467
+During one physical step from t to t+1,
+model integration time τ goes from 0 to 1.
+
+27
+00:02:52.633 --> 00:02:58.200
+Follow component D0.
+These values come from an illustrative velocity function.
+
+28
+00:02:58.667 --> 00:03:04.167
+Form the query with D0 = 0.2000 at τ = 0.
+
+29
+00:03:04.633 --> 00:03:12.700
+At each step, recompute the query
+and reuse the same four frames of keys and values.
+
+30
+00:03:13.167 --> 00:03:21.367
+For D0, multiply the velocity 0.9000
+by the step size Δτ = 1/8.
+
+31
+00:03:21.833 --> 00:03:26.700
+Step 1: 0.9000 × 0.125 = 0.1125.
+
+32
+00:03:26.867 --> 00:03:30.533
+0.2000 + 0.1125 = 0.3125.
+
+33
+00:03:31.000 --> 00:03:36.800
+Step 2: recompute the query at z₁.
+The velocity for D0 is 0.8750.
+
+34
+00:03:36.967 --> 00:03:40.667
+Advance by Δτ = 1/8 again. D0 ≈ 0.4219.
+
+35
+00:03:41.133 --> 00:03:46.200
+Step 3: recompute the velocity at τ = 0.250.
+v ≈ 0.8516.
+
+36
+00:03:46.367 --> 00:03:50.133
+D0 moves from about 0.4219 to 0.5283.
+
+37
+00:03:50.600 --> 00:03:55.067
+Step 4: the velocity for D0 is about 0.8296.
+
+38
+00:03:55.233 --> 00:04:00.167
+At τ = 0.500, D0 ≈ 0.6320.
+
+39
+00:04:00.633 --> 00:04:08.400
+Step 5: recompute the query at τ = 0.500.
+v ≈ 0.8090.
+
+40
+00:04:08.567 --> 00:04:11.033
+Add about 0.1011 to obtain D0 ≈ 0.7331.
+
+41
+00:04:11.500 --> 00:04:14.900
+Step 6: recompute at D0 ≈ 0.7331.
+v ≈ 0.7897.
+
+42
+00:04:15.067 --> 00:04:19.867
+The increment is about 0.0987, so D0 ≈ 0.8319.
+
+43
+00:04:20.333 --> 00:04:25.900
+Step 7: recompute the velocity at τ = 0.750.
+v ≈ 0.7716.
+
+44
+00:04:26.067 --> 00:04:30.900
+Apply the same step size to obtain D0 ≈ 0.9283.
+
+45
+00:04:31.367 --> 00:04:35.567
+Step 8: the final velocity evaluation gives v ≈ 0.7546.
+
+46
+00:04:35.733 --> 00:04:41.267
+At τ = 1.000, the final D0 ≈ 1.0226.
+
+47
+00:04:41.733 --> 00:04:50.567
+After eight steps, the physical decoder receives
+the predicted latent state and all six statistics.
+
+48
+00:04:51.033 --> 00:04:58.467
+Start at solver step 835.
+A four-frame window retains the most recent context.
+
+49
+00:04:58.933 --> 00:05:06.933
+Step 836 is missing from the archive.
+The preceding archived frame is shown for reference.
+
+50
+00:05:07.400 --> 00:05:15.667
+The window reaches step 837,
+where C04 has a matching ground-truth slice.
+
+51
+00:05:16.133 --> 00:05:24.933
+Read the X profile along the same Y row.
+The right side awaits a matching model prediction.
+
+52
+00:05:25.100 --> 00:05:32.867
+After import, compare peak values and positions
+and the slice error within the valid region.

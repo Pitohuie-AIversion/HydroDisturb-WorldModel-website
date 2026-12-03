@@ -1,0 +1,35 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:06.933
+From 0 to 60 s, vortices shed from alternating sides
+of the cylinder and travel downstream.
+
+2
+00:00:08.100 --> 00:00:09.933
+Encode the same region layer by layer.
+
+3
+00:00:10.600 --> 00:00:12.367
+Inspect the 256 features.
+
+4
+00:00:13.100 --> 00:00:14.667
+Decode back to the original location.
+
+5
+00:00:15.600 --> 00:00:17.233
+Queries read only the available history.
+
+6
+00:00:18.100 --> 00:00:21.567
+At each step, recompute the query
+and read the history.
+
+7
+00:00:21.767 --> 00:00:25.900
+Add one eighth of the velocity at each of eight steps.
+
+8
+00:00:26.100 --> 00:00:29.200
+Compare the simulated prediction with the matching CFD slice.

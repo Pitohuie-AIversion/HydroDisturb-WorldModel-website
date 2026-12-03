@@ -1,0 +1,19 @@
+{
+  "schema": "flowscope.stage1-pair.v1",
+  "step": 841,
+  "time_s": 50.4,
+  "source_sha256": "61dbfe19a186e3abe8ca235cf0beede26427ff59bd0e68a9f2cd2b61c2b7ad46",
+  "checkpoint_sha256": "5500dc4fb8954b51f28bac9a98c9535da33e820a6e2fffbfbbca5c17390149d1",
+  "head": "Head-B",
+  "normalization": "per_token_no_affine",
+  "latent": {
+    "path": "g17-rms-b-0841.fslat",
+    "sha256": "b0ea721755fc9c763ed992f644d46dbf50cc8ca8444c0c1ed50da279400200b9",
+    "bytes": 2359808
+  },
+  "reconstruction": {
+    "path": "g17-rms-b-0841.fsrec",
+    "sha256": "379ac3d3cf44c33fbd997e497683a5e85b8f90341c1fcd679419b76ead45e82c",
+    "bytes": 18876856
+  }
+}

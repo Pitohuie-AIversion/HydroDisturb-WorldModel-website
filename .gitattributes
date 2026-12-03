@@ -1,0 +1,2 @@
+# Preserve the published media, binary data and browser assets byte for byte.
+/docs/** -text

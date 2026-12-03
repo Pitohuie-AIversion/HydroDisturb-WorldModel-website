@@ -1,0 +1,9 @@
+.mast .locale-switch{border:1px solid #a9c7d8;border-radius:4px;color:#174d68;padding:5px 12px;font-weight:600;white-space:nowrap}
+html[lang=en] .mast-actions button{white-space:nowrap}
+html[lang=en] .bridge-node strong,html[lang=en] .bridge-node small,html[lang=en] .data-thread dd,html[lang=en] .bridge-chain__item{overflow-wrap:anywhere}
+html[lang=en] .page-head h1{letter-spacing:-.035em}
+html[lang=en] .chapter-btn{white-space:nowrap}
+html[lang=en] .chapter-btn span{font-size:.93em}
+html[lang=en] #chapter-head.stage-intro h1{font-size:clamp(30px,min(3.4vw,6.8vh),59px);line-height:1.01}
+@media(max-width:700px){.mast .locale-switch{padding:4px 7px;font-size:12px}.mast-actions{gap:5px}html[lang=en] .mast-actions button{font-size:12px;padding-inline:6px}}
+@media(max-width:460px){.mast .project-name,.mast .mast-separator{display:none}html[lang=en] .mast-actions{margin-inline-start:auto}}
