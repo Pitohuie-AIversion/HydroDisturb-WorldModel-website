@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 import functools
 import json
+import os
+import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import urllib.request
@@ -13,6 +15,51 @@ import webbrowser
 class StaticHandler(SimpleHTTPRequestHandler):
     # Chromium requests the field, slices and script dependencies concurrently.
     protocol_version = "HTTP/1.1"
+
+    def end_headers(self):
+        self.send_header("Accept-Ranges", "bytes")
+        super().end_headers()
+
+    def do_GET(self):
+        # Browsers seek in large videos with single byte ranges. Let the
+        # standard handler handle normal requests, validators and directories.
+        match = re.fullmatch(r"bytes=([0-9]{0,20})-([0-9]{0,20})", self.headers.get("Range", ""), re.I)
+        if not match or not any(match.groups()) or any(name.lower().startswith("if-") for name in self.headers):
+            return super().do_GET()
+        path = self.translate_path(self.path)
+        if not os.path.isfile(path):
+            return super().do_GET()
+        try:
+            stream = open(path, "rb")
+        except OSError:
+            return self.send_error(404, "File not found")
+        with stream:
+            stat = os.fstat(stream.fileno())
+            size = stat.st_size
+            first, last = match.groups()
+            start = int(first) if first else max(0, size - int(last))
+            end = min(size - 1, int(last)) if first and last else size - 1
+            if start > end:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            remaining = end - start + 1
+            self.send_response(206)
+            self.send_header("Content-Type", self.guess_type(path))
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+            self.send_header("Content-Length", str(remaining))
+            self.send_header("Last-Modified", self.date_time_string(stat.st_mtime))
+            self.end_headers()
+            stream.seek(start)
+            while remaining:
+                chunk = stream.read(min(remaining, 64 * 1024))
+                if not chunk:
+                    self.close_connection = True
+                    break
+                self.wfile.write(chunk)
+                remaining -= len(chunk)
 
 
 class LocalServer(ThreadingHTTPServer):
