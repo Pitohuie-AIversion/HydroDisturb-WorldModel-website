@@ -6,10 +6,24 @@ import functools
 import json
 import os
 import re
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import urllib.request
 import webbrowser
+
+
+def _http_date(value):
+    if not value:
+        return None
+    try:
+        date = parsedate_to_datetime(value)
+    except (TypeError, IndexError, OverflowError, ValueError):
+        return None
+    if date.tzinfo is None:  # obsolete HTTP dates have implicit UTC
+        return date.replace(tzinfo=timezone.utc)
+    return date if date.tzinfo is timezone.utc else None
 
 
 class StaticHandler(SimpleHTTPRequestHandler):
@@ -21,10 +35,11 @@ class StaticHandler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_GET(self):
-        # Browsers seek in large videos with single byte ranges. Let the
-        # standard handler handle normal requests, validators and directories.
         match = re.fullmatch(r"bytes=([0-9]{0,20})-([0-9]{0,20})", self.headers.get("Range", ""), re.I)
-        if not match or not any(match.groups()) or any(name.lower().startswith("if-") for name in self.headers):
+        if not match or not any(match.groups()):
+            return super().do_GET()
+        conditions = {name.lower() for name in self.headers if name.lower().startswith("if-")}
+        if conditions - {"if-modified-since", "if-unmodified-since", "if-range"}:
             return super().do_GET()
         path = self.translate_path(self.path)
         if not os.path.isfile(path):
@@ -35,6 +50,22 @@ class StaticHandler(SimpleHTTPRequestHandler):
             return self.send_error(404, "File not found")
         with stream:
             stat = os.fstat(stream.fileno())
+            if conditions:
+                modified = datetime.fromtimestamp(stat.st_mtime, timezone.utc).replace(microsecond=0)
+                unmodified_since = _http_date(self.headers.get("If-Unmodified-Since"))
+                modified_since = _http_date(self.headers.get("If-Modified-Since"))
+                if unmodified_since is not None and modified > unmodified_since:
+                    self.send_response(412)
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                if modified_since is not None and modified <= modified_since:
+                    self.send_response(304)
+                    self.end_headers()
+                    return
+                # File timestamps alone cannot guarantee a strong If-Range match.
+                if "if-range" in conditions:
+                    return super().do_GET()
             size = stat.st_size
             first, last = match.groups()
             start = int(first) if first else max(0, size - int(last))

@@ -47,6 +47,39 @@ class OfflineServerTest(unittest.TestCase):
             self.assertEqual(response.getheader("Content-Range"), f"bytes */{size}")
             self.assertEqual(response.read(), b"")
 
+    def test_date_conditions_before_seeking_on_one_connection(self):
+        self.client.request("HEAD", "/wake.mp4")
+        head = self.client.getresponse()
+        modified = head.getheader("Last-Modified")
+        self.assertIsNotNone(modified)
+        self.assertEqual(head.read(), b"")
+        connection = self.client.sock
+        stale = "Sat, 01 Jan 2000 00:00:00 GMT"
+        for conditions, status in [
+            ({"If-Modified-Since": stale}, 206),
+            ({"If-Modified-Since": modified}, 304),
+            ({"If-Unmodified-Since": stale}, 412),
+            ({"If-Unmodified-Since": modified}, 206),
+            ({"If-Unmodified-Since": stale, "If-Modified-Since": modified}, 412),
+            ({"If-Unmodified-Since": stale, "If-Range": '"stale"'}, 412),
+            ({"If-Modified-Since": "invalid"}, 206),
+        ]:
+            with self.subTest(conditions=conditions):
+                headers = {"Range": "bytes=1-2", **conditions}
+                self.client.request("GET", "/wake.mp4", headers=headers)
+                response = self.client.getresponse()
+                body = response.read()
+                self.assertEqual(response.status, status)
+                self.assertEqual(response.getheader("Content-Range"),
+                                 "bytes 1-2/131072" if status == 206 else None)
+                self.assertEqual(body, self.movie[1:3] if status == 206 else b"")
+                if status != 304:
+                    self.assertEqual(response.getheader("Content-Length"), str(len(body)))
+                self.assertIs(self.client.sock, connection)
+        self.client.request("GET", "/wake.mp4")
+        self.assertEqual(self.client.getresponse().read(), self.movie)
+        self.assertIs(self.client.sock, connection)
+
     def test_full_response_and_head(self):
         for headers in [{}, {"Range": "bytes=0-1,4-5"}, {"Range": "bytes=-"},
                         {"Range": "bytes=10-", "If-Range": '"stale"'}]:
